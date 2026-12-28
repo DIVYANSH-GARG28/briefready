@@ -121,6 +121,19 @@ export default function LandingPage() {
                 See how it works
               </a>
             </div>
+            <div className="rounded-md border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-900 leading-relaxed">
+              Since we hosted the backend on Render&apos;s free tier, it may take a moment to wake up. Please{" "}
+              <a
+                href="https://briefready-api-zh2y.onrender.com/health"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline hover:text-amber-950"
+              >
+                open this link to activate the backend first
+              </a>
+              ; if it doesn&apos;t respond immediately, try the sample test case{" "}
+              <span className="text-amber-800">(for hackathon purpose only — will be fixed soon)</span>.
+            </div>
           </div>
 
           {/* Deterministic Interactive Hero Preview */}
