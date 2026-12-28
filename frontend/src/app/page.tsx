@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, AlertTriangle, HelpCircle, ShieldCheck, FileText, GitCompare } from "lucide-react";
 
@@ -41,6 +41,12 @@ const SAMPLE_ITEMS = [
 export default function LandingPage() {
   const [activeId, setActiveId] = useState<string>("p1");
   const activeItem = SAMPLE_ITEMS.find((i) => i.id === activeId) || SAMPLE_ITEMS[0];
+
+  useEffect(() => {
+    const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1";
+    const healthUrl = `${apiBase.replace(/\/api\/v1\/?$/, "")}/health`;
+    fetch(healthUrl, { mode: "no-cors" }).catch(() => {});
+  }, []);
 
   const renderPreviewSource = () => {
     if (!activeItem.quote) return SAMPLE_SOURCE;
